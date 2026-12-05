@@ -27,6 +27,11 @@ import { PartidoDetail } from '../pages/gestion-deportiva/partidos/PartidoDetail
 import { PerfilJugadorPage } from '../pages/gestion-deportiva/perfil/PerfilJugadorPage'
 import { TournamentsList } from '../pages/gestion-deportiva/torneos/TournamentsList'
 import { TournamentDetail } from '../pages/gestion-deportiva/torneos/TournamentDetail'
+import { ApuestasPage } from '../pages/gestion-deportiva/pagos/ApuestasPage'
+import { MisApuestasPage } from '../pages/gestion-deportiva/pagos/MisApuestasPage'
+import { EntradasPage } from '../pages/gestion-deportiva/pagos/EntradasPage'
+import { MisEntradasPage } from '../pages/gestion-deportiva/pagos/MisEntradasPage'
+import { PagoRespuestaPage } from '../pages/gestion-deportiva/pagos/PagoRespuestaPage'
 import { GuestRoute } from './GuestRoute'
 import { ProtectedRoute } from './ProtectedRoute'
 import { RequirePermission } from './RequirePermission'
@@ -289,6 +294,41 @@ export const router = createBrowserRouter([
                 handle: { title: 'Detalle del partido', subtitle: 'Estado, resultado y anotaciones del partido.' },
               },
             ],
+          },
+          {
+            element: <RequirePermission resource="apuestas" operation="listar" />,
+            children: [
+              {
+                path: '/apuestas',
+                element: <ApuestasPage />,
+                handle: { title: 'Apuestas', subtitle: 'Pronostica resultados y administra las cuotas.' },
+              },
+              {
+                path: '/mis-apuestas',
+                element: <MisApuestasPage />,
+                handle: { title: 'Mis apuestas', subtitle: 'Consulta tus apuestas y su liquidación.' },
+              },
+            ],
+          },
+          {
+            element: <RequirePermission resource="boletos" operation="listar" />,
+            children: [
+              {
+                path: '/entradas',
+                element: <EntradasPage />,
+                handle: { title: 'Entradas', subtitle: 'Compra entradas para los partidos disponibles.' },
+              },
+              {
+                path: '/mis-entradas',
+                element: <MisEntradasPage />,
+                handle: { title: 'Mis entradas', subtitle: 'Consulta tus compras y pagos.' },
+              },
+            ],
+          },
+          {
+            path: '/pagos/respuesta',
+            element: <PagoRespuestaPage />,
+            handle: { title: 'Respuesta del pago', subtitle: 'Estado de la transacción procesada por ePayco.' },
           },
         ],
       },

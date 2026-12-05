@@ -1,0 +1,134 @@
+.pagos-page .section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.pagos-page .section-heading h1,
+.pagos-page .section-heading h2 {
+  margin: 0 0 var(--space-2);
+}
+
+.pagos-page .section-heading p {
+  margin: 0;
+}
+
+.pagos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: var(--space-4);
+}
+
+.pagos-card,
+.pagos-admin,
+.pagos-purchase {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.pagos-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.pagos-card-heading h2 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--fs-lg);
+}
+
+.pagos-card-heading p {
+  margin: 0;
+}
+
+.pagos-odds {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+
+.pagos-odds > div {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--panel-2);
+  text-align: center;
+}
+
+.pagos-odds span {
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+
+.pagos-odds strong {
+  font-size: var(--fs-lg);
+}
+
+.pagos-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.pagos-admin-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--space-3);
+}
+
+.pagos-admin-form > .field,
+.pagos-admin-form > .form-field {
+  min-width: 0;
+}
+
+.pagos-admin-form > .btn {
+  justify-self: start;
+}
+
+.pagos-admin-divider {
+  height: 1px;
+  background: var(--border);
+}
+
+.pagos-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 42px;
+}
+
+.pagos-purchase {
+  max-width: 720px;
+}
+
+.pagos-response {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.pagos-response > svg {
+  color: var(--primary);
+}
+
+.pagos-response h1,
+.pagos-response p {
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .pagos-page .section-heading {
+    flex-direction: column;
+  }
+
+  .pagos-admin-form {
+    grid-template-columns: 1fr;
+  }
+}

@@ -18,4 +18,5 @@ export const env = {
   firebaseAuthDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || '',
   firebaseProjectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || '',
   firebaseAppId: import.meta.env.VITE_FIREBASE_APP_ID || '',
+  epaycoPublicKey: import.meta.env.VITE_EPAYCO_PUBLIC_KEY || '',
 }
