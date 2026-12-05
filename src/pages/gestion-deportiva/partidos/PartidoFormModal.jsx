@@ -69,8 +69,6 @@ export function PartidoFormModal({ partido, torneoId, onClose, onSaved }) {
   const fases = useAsyncData(cargarFases)
   const fase = (fases.data ?? []).find((f) => String(f.id) === form.faseId) ?? null
   const esFinal = (fase?.tipo ?? partido?.fase?.tipo) === 'FINAL'
-  const catalogError = torneos.error || escenarios.error || fases.error || equipos.error
-  const cargandoDependencias = fases.loading || equipos.loading
 
   // Equipos candidatos: los del grupo si la fase es GRUPO; los inscritos al torneo si es FINAL
   const cargarEquipos = useCallback(() => {
@@ -79,6 +77,8 @@ export function PartidoFormModal({ partido, torneoId, onClose, onSaved }) {
     return torneosService.getInscriptions(form.torneoId).then((inscripciones) => inscripciones.map((i) => i.equipo))
   }, [fase, form.torneoId])
   const equipos = useAsyncData(cargarEquipos)
+  const catalogError = torneos.error || escenarios.error || fases.error || equipos.error
+  const cargandoDependencias = fases.loading || equipos.loading
 
   const change = (event) => {
     const { name, value } = event.target
