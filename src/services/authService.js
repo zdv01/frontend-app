@@ -262,5 +262,7 @@ const api = {
     return buildSession(session.token, session.expiresAt, session.user?.authProvider ?? 'local')
   },
 }
+//comentada temporalmente para deshabilitar el mock de autenticación mientras se implementa el backend
+// export const authService = env.useMocks ? mock : api
 
-export const authService = env.useMocks ? mock : api
+export const authService =mock

@@ -41,7 +41,11 @@ export const MODULES = [
   {
     key: 'comercial',
     label: 'Comercial',
-    resources: [{ key: 'entradas', label: 'Entradas', model: 'Ticket', path: '/api/tickets' }],
+    resources: [
+      { key: 'pagos', label: 'Métodos de pago', model: 'Pago', path: '/api/mis-metodos-pago' },
+      { key: 'apuestas', label: 'Apuestas', model: 'Apuesta', path: '/api/mis-apuestas' },
+      { key: 'boletos', label: 'Entradas', model: 'Boleto', path: '/api/mis-boletos' },
+    ],
   },
   {
     key: 'reportes',
