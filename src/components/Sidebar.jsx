@@ -6,7 +6,7 @@ import {
   House,
   KeyRound,
   LockKeyhole,
-  MessageSquare,
+  MessageSquareText,
   ShieldCheck,
   Trophy,
   Ticket,
@@ -99,7 +99,7 @@ const NAV_ITEMS = [
   {
     label: 'Chat',
     to: '/chat',
-    icon: MessageSquare,
+    icon: MessageSquareText,
     paths: ['/chat'],
     permission: ['chat', 'listar'],
   },
