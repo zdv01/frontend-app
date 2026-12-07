@@ -32,6 +32,9 @@ import { MisApuestasPage } from '../pages/gestion-deportiva/pagos/MisApuestasPag
 import { EntradasPage } from '../pages/gestion-deportiva/pagos/EntradasPage'
 import { MisEntradasPage } from '../pages/gestion-deportiva/pagos/MisEntradasPage'
 import { PagoRespuestaPage } from '../pages/gestion-deportiva/pagos/PagoRespuestaPage'
+import { MiPerfilDeportivoPage } from '../pages/gestion-deportiva/aficionado/MiPerfilDeportivoPage'
+import { MisEquiposPage } from '../pages/gestion-deportiva/aficionado/MisEquiposPage'
+import { ChatPage } from '../pages/gestion-deportiva/chat/ChatPage'
 import { GuestRoute } from './GuestRoute'
 import { ProtectedRoute } from './ProtectedRoute'
 import { RequirePermission } from './RequirePermission'
@@ -51,6 +54,7 @@ export const router = createBrowserRouter([
         children: [
           { path: '/login', element: <LoginPage />, handle: { title: 'Iniciar sesión' } },
           { path: '/register', element: <RegisterPage />, handle: { title: 'Crear cuenta' } },
+          { path: '/registro', element: <Navigate to="/register" replace /> },
           {
             path: '/verify-2fa',
             element: <TwoFactorPage />,
@@ -329,6 +333,40 @@ export const router = createBrowserRouter([
             path: '/pagos/respuesta',
             element: <PagoRespuestaPage />,
             handle: { title: 'Respuesta del pago', subtitle: 'Estado de la transacción procesada por ePayco.' },
+          },
+          {
+            path: '/mi-perfil',
+            element: <MiPerfilDeportivoPage />,
+            handle: {
+              title: 'Mi perfil deportivo',
+              subtitle: 'Administra tus perfiles de hincha y jugador en SportManager.',
+            },
+          },
+          {
+            element: <RequirePermission resource="aficionados" operation="listar" />,
+            children: [
+              {
+                path: '/mis-equipos',
+                element: <MisEquiposPage />,
+                handle: {
+                  title: 'Mis equipos',
+                  subtitle: 'Gestiona los equipos de tu interés en la plataforma.',
+                },
+              },
+            ],
+          },
+          {
+            element: <RequirePermission resource="chat" operation="listar" />,
+            children: [
+              {
+                path: '/chat',
+                element: <ChatPage />,
+                handle: {
+                  title: 'Chat de hinchas',
+                  subtitle: 'Conversa con hinchas y jugadores de la plataforma.',
+                },
+              },
+            ],
           },
         ],
       },
