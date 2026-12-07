@@ -24,6 +24,7 @@ import { PlayersList } from '../pages/gestion-deportiva/jugadores/PlayersList'
 import { PlayerDetail } from '../pages/gestion-deportiva/jugadores/PlayerDetail'
 import { PartidosList } from '../pages/gestion-deportiva/partidos/PartidosList'
 import { PartidoDetail } from '../pages/gestion-deportiva/partidos/PartidoDetail'
+import { PizarraPartido } from '../pages/gestion-deportiva/partidos/PizarraPartido'
 import { PerfilJugadorPage } from '../pages/gestion-deportiva/perfil/PerfilJugadorPage'
 import { TournamentsList } from '../pages/gestion-deportiva/torneos/TournamentsList'
 import { TournamentDetail } from '../pages/gestion-deportiva/torneos/TournamentDetail'
@@ -296,6 +297,11 @@ export const router = createBrowserRouter([
                 path: '/partidos/:id',
                 element: <PartidoDetail />,
                 handle: { title: 'Detalle del partido', subtitle: 'Estado, resultado y anotaciones del partido.' },
+              },
+              {
+                path: '/partidos/:id/pizarra',
+                element: <PizarraPartido />,
+                handle: { title: 'Pizarra en vivo', subtitle: 'Posición de jugadores y pelota en tiempo real.' },
               },
             ],
           },

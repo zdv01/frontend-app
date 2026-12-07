@@ -1,4 +1,4 @@
-import { ArrowLeft, CalendarClock, Flag, MapPin, Pencil, Save, Trash2, Trophy } from 'lucide-react'
+import { Activity, ArrowLeft,CalendarClock, Flag, MapPin, Pencil, Save, Trash2, Trophy } from 'lucide-react'
 import { useCallback, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Alert } from '../../../components/Alert'
@@ -122,6 +122,11 @@ export function PartidoDetail() {
             <DetailRow label={iconLabel(CalendarClock, 'Fecha y hora')}>{fechaHoraTexto(partido.fechaHora)}</DetailRow>
             <DetailRow label={iconLabel(MapPin, 'Escenario')}>{partido.escenario?.nombre ?? 'Sin escenario'}</DetailRow>
           </dl>
+          {partido.estado === 'EN_JUEGO' && (
+            <div className="detail-actions">
+              <button type="button" className="btn btn-primary" onClick={() => navigate(`/partidos/${partido.id}/pizarra`)}><Activity size={16} /> Ver pizarra</button>
+            </div>
+          )}
           {hayAcciones && (
             <div className="detail-actions">
               {puedeActualizar && partido.estado === 'PROGRAMADO' && <button type="button" className="btn btn-outline-info" onClick={() => setEditando(true)}><Pencil size={16} /> Editar</button>}
