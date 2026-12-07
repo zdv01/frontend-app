@@ -30,9 +30,15 @@ export const chatService = {
     return unwrapApiData(data)
   },
 
-  conectarSocketChat(token = getToken()) {
+  crearSocketChat(token = getToken()) {
     return io(`${env.gestionSocketUrl}/chat`, {
       auth: { token },
+      autoConnect: true,
+      reconnection: true,
     })
+  },
+
+  conectarSocketChat(token = getToken()) {
+    return this.crearSocketChat(token)
   },
 }

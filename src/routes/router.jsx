@@ -363,7 +363,7 @@ export const router = createBrowserRouter([
                 element: <ChatPage />,
                 handle: {
                   title: 'Chat de hinchas',
-                  subtitle: 'Conversa con hinchas y jugadores de la plataforma.',
+                  subtitle: 'Conversa con hinchas y jugadores de la plataforma',
                 },
               },
             ],
