@@ -112,3 +112,107 @@
   align-self: center;
   color: var(--primary);
 }
+
+/* Selector de perfiles deportivos en registro (Hincha / Jugador / Ambos) */
+.auth-profiles-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel-2);
+}
+
+.auth-profiles-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.auth-profiles-title {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.auth-profiles-subtitle {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.auth-profile-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.auth-profile-option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.auth-profile-option:hover {
+  border-color: var(--accent);
+}
+
+.auth-profile-option-active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.auth-profile-option input[type='checkbox'] {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+
+.auth-profile-option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--fs-sm);
+}
+
+.auth-profile-option-text small {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.auth-profile-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.auth-profile-fields-title {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.auth-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+@media (max-width: 480px) {
+  .auth-profile-options,
+  .auth-profile-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

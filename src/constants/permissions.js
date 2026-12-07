@@ -48,6 +48,14 @@ export const MODULES = [
     ],
   },
   {
+    key: 'comunidad',
+    label: 'Comunidad',
+    resources: [
+      { key: 'aficionados', label: 'Perfiles y equipos de interés', model: 'Aficionado', path: '/api/mis-perfiles' },
+      { key: 'chat', label: 'Chat', model: 'Chat', path: '/api/chat/conversaciones' },
+    ],
+  },
+  {
     key: 'reportes',
     label: 'Reportes',
     resources: [{ key: 'reportes', label: 'Reportes', model: 'Report', path: '/api/reports' }],
